@@ -1,0 +1,8 @@
+{
+  "appId": "com.dramaai.productionstudio",
+  "appName": "Drama AI Studio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

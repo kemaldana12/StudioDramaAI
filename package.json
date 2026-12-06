@@ -1,0 +1,14 @@
+{
+  "name": "drama-ai-production-studio",
+  "version": "1.0.0",
+  "description": "Android WebView wrapper via Capacitor for Drama AI Production Studio",
+  "scripts": {
+    "cap:init": "npx cap init \"Drama AI Studio\" com.dramaai.productionstudio --web-dir www",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
