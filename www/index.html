@@ -2,300 +2,841 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drama AI Production Studio — 90 Episodes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Drama AI Production Studio</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg-page: #090d1a;
+      --bg-header: rgba(13, 19, 38, 0.92);
+      --bg-panel: #111930;
+      --bg-card: #16203c;
+      --bg-input: #0c1224;
+      --border: rgba(148, 163, 184, 0.18);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --radius-lg: 14px;
+      --radius-md: 10px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
       line-height: 1.5;
-      padding: 16px;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
-    .container { max-width: 1120px; margin: 0 auto; }
-    header {
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px 10px;
+    }
+
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
     }
-    h1 { font-size: 1.2rem; color: var(--accent); }
-    .sub { font-size: 0.86rem; color: var(--muted); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    select, button, input {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
-    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
-    button:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #062033; border: none; }
-    .btn-ok { background: var(--accent-2); color: #052e16; border: none; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
     }
-    .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--accent); }
-    .shot-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
     }
-    .shot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .badge {
-      font-size: 0.75rem;
-      padding: 2px 8px;
+
+    @media (min-width: 760px) {
+      .toolbar {
+        width: auto;
+      }
+    }
+
+    select,
+    textarea,
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 9px 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-hover);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0284c7;
+    }
+
+    .btn-save {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .btn-oke {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .btn-oke.active {
+      background: var(--success);
+      border-color: transparent;
+      color: #052e16;
+    }
+
+    select {
+      background: var(--bg-input);
+      color: var(--text-main);
+      padding: 9px 12px;
+      flex: 1;
+      min-width: 185px;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-pill {
+      background: transparent;
+      color: var(--text-sub);
+      border-color: transparent;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
+      padding: 6px 14px;
+      white-space: nowrap;
+    }
+
+    .nav-pill.active {
+      background: rgba(56, 189, 248, 0.16);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.35);
     }
-    .badge-lip {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--warn);
-      border-color: rgba(245, 158, 11, 0.4);
+
+    .page-container {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
     }
-    .prompt-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 16px;
       font-size: 0.82rem;
-      background: #060a13;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 10px;
-      margin: 8px 0;
-      white-space: pre-wrap;
     }
-    .audio-note { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
-    .ok-item {
-      background: var(--surface-2);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.83rem;
+
+    .cast-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
-    .ok-item video, .ok-item img { width: 100%; border-radius: 6px; max-height: 220px; object-fit: cover; margin-bottom: 6px; background: #000; }
-    .bg-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-    .bg-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.82rem; }
+
+    .cast-tag {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--text-sub);
+    }
+
+    .cast-tag strong {
+      color: var(--text-main);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+    }
+
+    .status-pill.oke {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .prompt-area {
+      width: 100%;
+      min-height: 118px;
+      background: var(--bg-input);
+      color: var(--text-main);
+      padding: 10px 12px;
+      resize: vertical;
+      line-height: 1.48;
+      margin-top: 10px;
+    }
+
+    .prompt-readonly {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin-top: 10px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal Export JSON */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box textarea {
+      width: 100%;
+      min-height: 220px;
+      background: var(--bg-input);
+      color: #cbd5e1;
+      padding: 10px;
+      font-size: 0.78rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Drama AI Production Studio</h1>
-        <p class="sub">90 Episode • 5 Ep/Minggu • Format >60 Detik (10 Shot/Ep) • Galeri Shot OKE</p>
+  <header class="site-header">
+    <div class="header-wrap">
+      <div class="top-bar">
+        <div>
+          <div class="brand-title">Drama AI Production Studio</div>
+          <div class="brand-sub">90 Episode • 5 Ep/Minggu • 10 Shot/Ep • Location Bible &amp; Shot OKE</div>
+        </div>
+        <div class="toolbar">
+          <select id="episodeSelect" aria-label="Pilih Episode"></select>
+          <button type="button" class="btn-save" id="saveBtn">Simpan</button>
+          <button type="button" class="btn-primary" id="exportBtn">Export JSON</button>
+        </div>
       </div>
-      <div class="toolbar">
-        <label for="epSelect">Episode:</label>
-        <select id="epSelect"></select>
-        <button class="btn-primary" id="exportJsonBtn">Export JSON</button>
-      </div>
-    </header>
-
-    <div class="card">
-      <h2>Location Bible (BG-01 s/d BG-06 — 5 Episode Pertama)</h2>
-      <div class="bg-list" id="bgList"></div>
+      <nav class="nav-row" aria-label="Navigasi Utama">
+        <button type="button" class="nav-pill active" data-tab="bible">Location Bible (BG-01–06)</button>
+        <button type="button" class="nav-pill" data-tab="shots">10 Shot Episode</button>
+        <button type="button" class="nav-pill" data-tab="gallery">Galeri Shot OKE</button>
+      </nav>
     </div>
+  </header>
 
-    <div class="card" id="episodeCard">
-      <h2 id="epTitle">Episode 1</h2>
-      <p class="sub" id="epMeta" style="margin-bottom:12px;"></p>
-      <div id="shotsContainer"></div>
-    </div>
-
-    <div class="card">
-      <h2>Galeri Hasil Shot OKE (Approved Shots per Episode)</h2>
-      <p class="sub" style="margin-bottom:10px;">Simpan tautan/catatan hasil shot yang sudah lolos (OKE) untuk episode yang sedang dipilih.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <input type="text" id="okShotLabel" placeholder="Contoh: Shot 3 - LipSync OK" style="flex:1; min-width:170px;" />
-        <input type="text" id="okMediaUrl" placeholder="URL file / catatan lokasi file (opsional)" style="flex:2; min-width:200px;" />
-        <button class="btn-ok" id="addOkBtn">+ Simpan Shot OKE</button>
+  <main class="page-container">
+    <section class="meta-strip">
+      <div class="cast-list">
+        <span class="cast-tag"><strong>Cast:</strong></span>
+        <span class="cast-tag">Luna</span>
+        <span class="cast-tag">Nadia</span>
+        <span class="cast-tag">Tara</span>
+        <span class="cast-tag">Irna</span>
+        <span class="cast-tag">Aisyah</span>
+        <span class="cast-tag">Pak Andi</span>
       </div>
-      <div class="gallery-grid" id="okGallery"></div>
+      <div id="lastSavedLabel" style="color:var(--text-sub);">Siap digunakan</div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Episode Aktif</div>
+        <div class="stat-val" id="statEp">Ep 1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Shot OKE (Episode Ini)</div>
+        <div class="stat-val" id="statOkeEp">0 / 10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Shot OKE (90 Ep)</div>
+        <div class="stat-val" id="statOkeAll">0</div>
+      </div>
+    </section>
+
+    <section id="tab-bible">
+      <div class="section-head">
+        <h2>Location Bible (BG-01 s/d BG-06)</h2>
+      </div>
+      <div class="cards-grid" id="bibleGrid"></div>
+    </section>
+
+    <section id="tab-shots" class="hidden">
+      <div class="section-head">
+        <h2 id="shotsTitle">10 Shot — Episode 1</h2>
+      </div>
+      <div class="cards-grid" id="shotsGrid"></div>
+    </section>
+
+    <section id="tab-gallery" class="hidden">
+      <div class="section-head">
+        <h2>Galeri Shot OKE</h2>
+      </div>
+      <div class="cards-grid" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+    <div class="modal-box">
+      <div class="card-top">
+        <div class="card-title" id="jsonModalTitle">Export JSON — Data Produksi</div>
+        <button type="button" id="closeModalBtn">Tutup</button>
+      </div>
+      <textarea id="jsonOutput" readonly></textarea>
+      <div class="card-actions">
+        <button type="button" class="btn-save" id="copyJsonBtn">Salin JSON</button>
+        <button type="button" class="btn-primary" id="downloadJsonBtn">Unduh File .JSON</button>
+      </div>
     </div>
   </div>
 
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
   <script>
-    const BG_ASSETS = [
-      { code: "BG-01", name: "Lorong Utama & Papan Ranking", prompt: "Cinematic realistic empty background, Indonesian public high school main corridor, cream and light grey plastered walls, glossy off-white ceramic tiled floor, wooden glass-framed bulletin board mounted on the left wall pinned with printed white ranking papers, row of wooden classroom doors along the hallway, natural warm morning sunlight streaming from side windows casting soft shadows, realistic architectural photography, 35mm lens, high detail, empty scene with no people, no anime, vertical 9:16." },
-      { code: "BG-02", name: "Kantin Sekolah", prompt: "Cinematic realistic empty background, authentic Indonesian high school canteen, long laminate and tiled dining tables with wooden benches, small food stalls and drink counters in the background with metal shutters and menu signs, concrete pillars, tiled floor, bright natural midday daylight filtering through an open courtyard side, realistic film still aesthetic, shallow depth of field, empty scene with no people, no anime, vertical 9:16." },
-      { code: "BG-03", name: "Ruang Kelas Utama", prompt: "Cinematic realistic empty background, authentic Indonesian high school classroom interior, rows of brown wooden student desks and chairs, white dry-erase board at the front wall with framed national emblem above it, cream painted walls, ceiling fans, louvered glass windows on the left letting in natural overcast daylight, tiled floor, gritty realistic drama cinematography, 35mm film grain, empty scene with no people, no anime, vertical 9:16." },
-      { code: "BG-04", name: "Lorong Samping Sepi", prompt: "Gritty realistic empty background, narrow secluded side corridor behind an Indonesian high school building, weathered cream and grey concrete walls with subtle water stains, metal drainage pipe in the corner, dim moody natural shadow lighting with a shaft of harsh daylight at the far end, concrete floor, tense thriller drama atmosphere, realistic cinema camera look, empty scene with no people, no anime, vertical 9:16." },
-      { code: "BG-05", name: "Ruang Gudang / Utilitas", prompt: "Dark moody realistic empty background, cramped Indonesian high school storage utility room, stacked broken wooden school chairs, dusty cardboard archive boxes, traditional brooms leaning against rough concrete walls, single high narrow ventilation window letting in a dramatic beam of dust-filled afternoon light, deep shadows, claustrophobic high-stakes drama cinematography, empty scene with no people, no anime, vertical 9:16." },
-      { code: "BG-06", name: "Gerbang Depan & Parkiran", prompt: "Cinematic realistic empty background, Indonesian public high school main iron gate and student motorcycle parking area, paved asphalt yard, school perimeter wall painted cream and grey, warm late afternoon golden hour sunlight casting long dramatic shadows, realistic film photography, shallow depth of field, empty scene with no people, no anime, vertical 9:16." }
-    ];
+    const STORAGE_KEY = "drama_ai_studio_integrated_v1";
 
-    const EP1_SHOTS = [
-      { shot: 1, time: "0:00–0:06", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Cinematic realistic drama tracking shot from slightly behind, Indonesian high school girl (Luna) in neat white shirt and grey Indonesian high school uniform with school tie walking forward down an Indonesian high school main corridor with cream and light grey walls, tiled floor, natural morning sunlight, approaching a wooden school bulletin board on the wall ahead, subtle hopeful posture, steady handheld camera, no anime, vertical 9:16.", audio: "SFX langkah sepatu + VO Batin Luna: 'Cuma nilai ini satu-satunya alasan Mama masih mau bayarin sekolahku...'" },
-      { shot: 2, time: "0:06–0:12", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama over-the-shoulder close-up shot, Indonesian high school girl (Luna) in white and grey uniform facing directly toward a wooden school bulletin board covered with printed ranking sheets in an Indonesian school corridor, her eyes scanning up to the top of the list, fingers lightly touching the edge of the wooden board, morning sunlight from side window, shallow depth of field, no anime, vertical 9:16.", audio: "SFX kertas papan pengumuman berdesir pelan." },
-      { shot: 3, time: "0:12–0:18", tool: "Kling / Sync Labs Lip-Sync (Kunci 1)", lipSync: true, prompt: "Cinematic realistic drama medium close-up, Indonesian high school girl (Luna) in neat white and grey uniform looking at the wooden bulletin board in front of her, emotional teary-eyed relief, subtle trembling smile, speaking softly in Indonesian, natural morning daylight on her face, cream and grey corridor background blurred, no anime, vertical 9:16.", audio: "Dialog Luna (lembut, haru): 'Juara satu lagi...? Aku nggak nyangka...'" },
-      { shot: 4, time: "0:18–0:24", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Gritty realistic drama medium shot in the same Indonesian high school corridor with cream and light grey walls, aggressive Indonesian high school girl (Nadia) in white and grey uniform striding forward angrily with furrowed brows, two female classmates (Tara and Irna) walking behind her with cold smirks, morning daylight, cinematic tension, no anime, vertical 9:16.", audio: "SFX langkah kaki cepat mendekat + nada bass rendah." },
-      { shot: 5, time: "0:24–0:30", tool: "Hailuo 2.3 I2V Pro (Aksi Fisik)", lipSync: false, prompt: "Gritty realistic drama medium shot in Indonesian high school corridor by the wooden bulletin board, aggressive girl (Nadia) forcefully shoving classmate (Luna) on the shoulder from the side; Luna stumbles hard against the wooden board in sudden shock and pain, books slipping in her hands, dynamic camera jolt, natural morning light, no anime, vertical 9:16.", audio: "SFX benturan bahu ke papan kayu + napas kaget Luna: 'Akh!'" },
-      { shot: 6, time: "0:30–0:36", tool: "Kling / Sync Labs Lip-Sync (Kunci 2)", lipSync: true, prompt: "Intense realistic drama close-up, angry Indonesian high school girl (Nadia) in white and grey uniform leaning in with glaring eyes and clenched jaw, speaking harshly and aggressively in Indonesian, cream and grey school corridor background with morning light, raw cinematic realism, no anime, vertical 9:16.", audio: "Dialog Nadia (membentak): 'Minggir! Papan ini bukan buat orang sok polos kayak lu!'" },
-      { shot: 7, time: "0:36–0:42", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama medium close-up, Indonesian high school girl (Luna) in white and grey uniform leaning back against the corridor wall near the wooden bulletin board, clutching her bruised shoulder, eyes downcast holding back tears, trembling breath, morning light casting dramatic shadow, no anime, vertical 9:16.", audio: "Dialog lirih Luna: 'Maaf, Nad... aku cuma mau lihat papan...'" },
-      { shot: 8, time: "0:42–0:49", tool: "Hailuo 2.3 I2V Pro (Aksi Fisik)", lipSync: false, prompt: "Cinematic realistic drama medium shot, cold dominant Indonesian high school girl (Tara) in neat white and grey uniform standing in front of the wooden bulletin board, calmly reaching up and tearing down the top ranking sheet from the board while staring sideways with an icy expression, corridor morning daylight, no anime, vertical 9:16.", audio: "SFX kertas robek 'Kreek!' + VO Tara: 'Di sekolah ini, peringkat satu bukan ditentukan sama nilai ujian.'" },
-      { shot: 9, time: "0:49–0:56", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama medium shot, Indonesian high school girl (Irna) in white and grey uniform holding up a smartphone camera toward her classmate with a mocking smirk, slight lean forward, Indonesian high school corridor background with morning light, shallow depth of field, no anime, vertical 9:16.", audio: "SFX rekam video HP + tawa sinis." },
-      { shot: 10, time: "0:56–1:03", tool: "PixVerse V5.6 I2V (Cliffhanger)", lipSync: false, prompt: "Cinematic realistic drama tight close-up, Indonesian high school girl (Luna) in white and grey uniform looking down at the floor in shock and silent heartbreak, glistening unshed tears in her eyes, chest rising with tense breath, slow subtle camera push-in, cream and grey corridor background blurred, no anime, vertical 9:16.", audio: "SFX detak jantung + VO Luna: 'Dan hari itu aku sadar... neraka di sekolah ini baru aja dimulai.'" }
-    ];
-
-    const STORAGE_KEY = "drama_ai_studio_v1";
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-      const episodes = {};
-      for (let i = 1; i <= 90; i++) {
-        const bgCode = `BG-0${((i - 1) % 6) + 1}`;
-        episodes[i] = {
-          title: i === 1 ? "Episode 1 — Peringkat Satu yang Jadi Target" : `Episode ${i} — Draft Produksi`,
-          bg: bgCode,
-          shots: i === 1 ? EP1_SHOTS : Array.from({ length: 10 }, (_, idx) => ({
-            shot: idx + 1,
-            time: `${idx * 6}s–${(idx + 1) * 6}s`,
-            tool: idx === 2 || idx === 5 ? "Lip-Sync Kunci" : "PixVerse V5.6 I2V",
-            lipSync: idx === 2 || idx === 5,
-            prompt: `Cinematic realistic drama shot ${idx + 1} in ${bgCode}, Indonesian high school drama, vertical 9:16.`,
-            audio: "Siapkan audio dialog / SFX sebelum render."
-          })),
-          okShots: []
-        };
+    const BG_BIBLE = [
+      {
+        id: "BG-01",
+        name: "Lorong Utama & Papan Ranking",
+        prompt: "Cinematic realistic empty background, Indonesian public high school main corridor, cream and light grey plastered walls, glossy off-white ceramic tiled floor, wooden glass-framed bulletin board mounted on the left wall pinned with printed white ranking papers, row of wooden classroom doors along the hallway, natural warm morning sunlight streaming from side windows casting soft shadows, realistic architectural photography, 35mm lens, high detail, empty scene with no people, no anime, vertical 9:16."
+      },
+      {
+        id: "BG-02",
+        name: "Kantin Sekolah",
+        prompt: "Cinematic realistic empty background, authentic Indonesian high school canteen, long laminate and tiled dining tables with wooden benches, small food stalls and drink counters in the background with metal shutters and menu signs, concrete pillars, tiled floor, bright natural midday daylight filtering through an open courtyard side, realistic film still aesthetic, shallow depth of field, empty scene with no people, no anime, vertical 9:16."
+      },
+      {
+        id: "BG-03",
+        name: "Ruang Kelas Utama",
+        prompt: "Cinematic realistic empty background, authentic Indonesian high school classroom interior, rows of wooden student desks and chairs facing a green chalkboard and whiteboard at the front, teacher desk, ceiling fans, wide louvered windows letting in natural daylight, warm cinematic film grain, realistic photography, empty scene with no people, no anime, vertical 9:16."
+      },
+      {
+        id: "BG-04",
+        name: "Halaman & Gerbang Sekolah",
+        prompt: "Cinematic realistic empty background, Indonesian high school front courtyard and main metal gate, paved yard with scattered shade trees, school building facade in the background, clear sky with soft clouds, natural daylight, realistic cinematic wide shot, empty scene with no people, no anime, vertical 9:16."
+      },
+      {
+        id: "BG-05",
+        name: "Perpustakaan Sekolah",
+        prompt: "Cinematic realistic empty background, Indonesian high school library interior, tall wooden bookshelves filled with textbooks and binders, long reading tables and chairs, calm natural light through side windows, realistic editorial film aesthetic, empty scene with no people, no anime, vertical 9:16."
+      },
+      {
+        id: "BG-06",
+        name: "Ruang Guru & BK",
+        prompt: "Cinematic realistic empty background, Indonesian high school teachers and counseling room, neat wooden desks with paperwork and plants, wall shelves, calm indoor lighting with daylight from side windows, realistic cinematic drama look, empty scene with no people, no anime, vertical 9:16."
       }
-      return { currentEp: 1, episodes };
+    ];
+
+    function createDefaultData() {
+      const episodes = {};
+      for (let ep = 1; ep <= 90; ep++) {
+        const week = Math.ceil(ep / 5);
+        const bgId = ep === 2 ? "BG-02" : ep === 1 ? "BG-01" : "BG-03";
+        const scene = ep === 2 ? "Kantin Sekolah" : ep === 1 ? "Lorong & Papan Ranking" : "Ruang Kelas";
+        const shots = [];
+        for (let s = 1; s <= 10; s++) {
+          shots.push({
+            shot: s,
+            bgId,
+            label: `Ep ${ep} • Shot ${String(s).padStart(2, "0")} (${scene})`,
+            prompt: `Cinematic high-school drama scene, Episode ${ep} (Week ${week}), Shot ${s}, ${bgId} setting, Indonesian school uniform, natural expression, realistic film camera motion, vertical 9:16.`,
+            oke: false
+          });
+        }
+        episodes[ep] = { ep, week, scene, shots };
+      }
+      return {
+        currentEp: 1,
+        activeTab: "bible",
+        lastSaved: "",
+        episodes
+      };
     }
 
-    let state = loadState();
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-
-    const epSelect = document.getElementById("epSelect");
-    for (let i = 1; i <= 90; i++) {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = `Episode ${i} (Minggu ${Math.ceil(i / 5)})`;
-      epSelect.appendChild(opt);
-    }
-    epSelect.value = state.currentEp;
-
-    function renderBg() {
-      const el = document.getElementById("bgList");
-      el.innerHTML = BG_ASSETS.map(b => `
-        <div class="bg-card">
-          <strong>${b.code} — ${b.name}</strong>
-          <div class="prompt-box">${b.prompt}</div>
-          <button onclick="copyText(${JSON.stringify(b.prompt)})">Salin Prompt BG</button>
-        </div>
-      `).join("");
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        if (!parsed.episodes || !parsed.episodes[1]) return createDefaultData();
+        return parsed;
+      } catch (_) {
+        return createDefaultData();
+      }
     }
 
-    function renderEpisode() {
-      const epNum = Number(epSelect.value);
-      state.currentEp = epNum;
-      saveState();
-      const ep = state.episodes[epNum];
-      document.getElementById("epTitle").textContent = ep.title;
-      document.getElementById("epMeta").textContent = `Latar Utama: ${ep.bg} • Target Durasi: ±60–65 detik (10 Shot)`;
+    let appData = loadData();
 
-      const shotsEl = document.getElementById("shotsContainer");
-      shotsEl.innerHTML = ep.shots.map((s) => `
-        <div class="shot-item">
-          <div class="shot-head">
-            <strong>Shot ${s.shot} (${s.time})</strong>
-            <span class="badge ${s.lipSync ? "badge-lip" : ""}">${s.tool}</span>
+    function persistData(showFeedback = false) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      appData.lastSaved = `Tersimpan jam ${timeStr}`;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (_) {}
+      document.getElementById("lastSavedLabel").textContent = appData.lastSaved;
+      if (showFeedback) {
+        showToast("Semua perubahan berhasil disimpan!");
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyToClipboard(text, msg = "Berhasil disalin ke clipboard!") {
+      const done = () => showToast(msg);
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          const ok = document.execCommand("copy");
+          showToast(ok ? msg : "Tekan lama teks untuk menyalin");
+        } catch (_) {
+          showToast("Tekan lama teks untuk menyalin");
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function setupEpisodeSelect() {
+      const sel = document.getElementById("episodeSelect");
+      sel.innerHTML = "";
+      for (let ep = 1; ep <= 90; ep++) {
+        const week = Math.ceil(ep / 5);
+        const opt = document.createElement("option");
+        opt.value = String(ep);
+        opt.textContent = `Episode ${ep} (Minggu ${week})`;
+        if (ep === Number(appData.currentEp)) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener("change", (e) => {
+        appData.currentEp = Number(e.target.value);
+        persistData(false);
+        renderAll();
+      });
+    }
+
+    function setupTabs() {
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appData.activeTab = btn.dataset.tab;
+          persistData(false);
+          renderTabVisibility();
+        });
+      });
+    }
+
+    function renderTabVisibility() {
+      const active = appData.activeTab || "bible";
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === active);
+      });
+      document.getElementById("tab-bible").classList.toggle("hidden", active !== "bible");
+      document.getElementById("tab-shots").classList.toggle("hidden", active !== "shots");
+      document.getElementById("tab-gallery").classList.toggle("hidden", active !== "gallery");
+    }
+
+    function renderStats() {
+      const epObj = appData.episodes[appData.currentEp];
+      const okeEp = epObj.shots.filter((s) => s.oke).length;
+      let okeTotal = 0;
+      for (let i = 1; i <= 90; i++) {
+        okeTotal += appData.episodes[i].shots.filter((s) => s.oke).length;
+      }
+      document.getElementById("statEp").textContent = `Ep ${appData.currentEp}`;
+      document.getElementById("statOkeEp").textContent = `${okeEp} / 10`;
+      document.getElementById("statOkeAll").textContent = String(okeTotal);
+      if (appData.lastSaved) {
+        document.getElementById("lastSavedLabel").textContent = appData.lastSaved;
+      }
+    }
+
+    function renderBible() {
+      const grid = document.getElementById("bibleGrid");
+      grid.innerHTML = "";
+      BG_BIBLE.forEach((bg) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-title">${bg.id} — ${bg.name}</div>
+              <span class="status-pill">BG Lock</span>
+            </div>
+            <div class="prompt-readonly">${bg.prompt}</div>
           </div>
-          <div class="prompt-box">${s.prompt}</div>
-          <div class="audio-note"><strong>Audio / SFX:</strong> ${s.audio}</div>
-          <div style="margin-top:8px; display:flex; gap:8px;">
-            <button onclick="copyText(${JSON.stringify(s.prompt)})">Salin Prompt</button>
-            <button class="btn-ok" onclick="quickMarkOk(${epNum}, ${s.shot}, ${JSON.stringify(s.tool)})">Tandai Shot ${s.shot} OKE</button>
+          <div class="card-actions">
+            <button type="button" class="copy-btn">Salin Prompt BG</button>
           </div>
-        </div>
-      `).join("");
-
-      renderOkGallery();
+        `;
+        card.querySelector(".copy-btn").addEventListener("click", () => {
+          copyToClipboard(bg.prompt, `${bg.id} berhasil disalin!`);
+        });
+        grid.appendChild(card);
+      });
     }
 
-    function renderOkGallery() {
-      const ep = state.episodes[Number(epSelect.value)];
-      const gal = document.getElementById("okGallery");
-      if (!ep.okShots.length) {
-        gal.innerHTML = `<p class="sub">Belum ada hasil shot OKE untuk episode ini.</p>`;
+    function renderShots() {
+      const epObj = appData.episodes[appData.currentEp];
+      document.getElementById("shotsTitle").textContent =
+        `10 Shot — Episode ${epObj.ep} (Minggu ${epObj.week})`;
+
+      const grid = document.getElementById("shotsGrid");
+      grid.innerHTML = "";
+
+      epObj.shots.forEach((shot, idx) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-title">${shot.label}</div>
+              <span class="status-pill ${shot.oke ? "oke" : ""}">${shot.oke ? "SHOT OKE" : "DRAFT"}</span>
+            </div>
+            <textarea class="prompt-area" aria-label="Prompt ${shot.label}">${shot.prompt}</textarea>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="copy-shot-btn">Salin Prompt</button>
+            <button type="button" class="btn-save save-shot-btn">Simpan</button>
+            <button type="button" class="btn-oke oke-shot-btn ${shot.oke ? "active" : ""}">
+              ${shot.oke ? "✓ Shot OKE" : "Tandai Shot OKE"}
+            </button>
+          </div>
+        `;
+
+        const ta = card.querySelector(".prompt-area");
+        ta.addEventListener("input", () => {
+          appData.episodes[appData.currentEp].shots[idx].prompt = ta.value;
+        });
+
+        card.querySelector(".copy-shot-btn").addEventListener("click", () => {
+          copyToClipboard(ta.value, `Prompt Shot ${shot.shot} disalin!`);
+        });
+
+        card.querySelector(".save-shot-btn").addEventListener("click", () => {
+          appData.episodes[appData.currentEp].shots[idx].prompt = ta.value;
+          persistData(true);
+        });
+
+        card.querySelector(".oke-shot-btn").addEventListener("click", () => {
+          const current = appData.episodes[appData.currentEp].shots[idx].oke;
+          appData.episodes[appData.currentEp].shots[idx].prompt = ta.value;
+          appData.episodes[appData.currentEp].shots[idx].oke = !current;
+          persistData(false);
+          renderAll();
+          showToast(!current ? "Ditandai sebagai Shot OKE" : "Status Shot OKE dilepas");
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+      const items = [];
+
+      for (let ep = 1; ep <= 90; ep++) {
+        appData.episodes[ep].shots.forEach((shot, idx) => {
+          if (shot.oke) items.push({ ep, idx, shot });
+        });
+      }
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <article class="card">
+            <div class="card-title">Belum ada Shot OKE</div>
+            <p style="color:var(--text-sub);font-size:0.85rem;">
+              Tandai shot pada tab <strong>10 Shot Episode</strong> agar muncul di galeri ini.
+            </p>
+          </article>
+        `;
         return;
       }
-      gal.innerHTML = ep.okShots.map((item, i) => `
-        <div class="ok-item">
-          ${item.url && /\.(mp4|webm|mov)(\?|$)/i.test(item.url) ? `<video src="${item.url}" controls></video>` : (item.url && /^https?:\/\//i.test(item.url) ? `<img src="${item.url}" alt="${item.label}" />` : "")}
-          <div><strong>${item.label}</strong></div>
-          <div class="sub" style="word-break:break-all;">${item.url || "Ditandai OKE di studio"}</div>
-          <button style="margin-top:6px;" onclick="removeOk(${i})">Hapus</button>
-        </div>
-      `).join("");
+
+      items.forEach(({ ep, idx, shot }) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-title">${shot.label}</div>
+              <span class="status-pill oke">SHOT OKE</span>
+            </div>
+            <div class="prompt-readonly">${shot.prompt}</div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="copy-gal-btn">Salin Prompt</button>
+            <button type="button" class="unoke-btn">Batal OKE</button>
+          </div>
+        `;
+        card.querySelector(".copy-gal-btn").addEventListener("click", () => {
+          copyToClipboard(shot.prompt, "Prompt Shot OKE disalin!");
+        });
+        card.querySelector(".unoke-btn").addEventListener("click", () => {
+          appData.episodes[ep].shots[idx].oke = false;
+          persistData(false);
+          renderAll();
+          showToast("Dihapus dari Galeri Shot OKE");
+        });
+        grid.appendChild(card);
+      });
     }
 
-    window.copyText = function(txt) {
-      navigator.clipboard?.writeText(txt);
-    };
+    function openExportModal() {
+      persistData(false);
+      const jsonText = JSON.stringify(appData, null, 2);
+      document.getElementById("jsonOutput").value = jsonText;
+      document.getElementById("jsonModal").classList.remove("hidden");
+    }
 
-    window.quickMarkOk = function(epNum, shotNum, tool) {
-      state.episodes[epNum].okShots.push({ label: `Shot ${shotNum} (${tool}) — OKE`, url: "" });
-      saveState();
-      renderOkGallery();
-    };
+    function triggerJsonDownload() {
+      const jsonText = document.getElementById("jsonOutput").value;
+      try {
+        const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `drama-ai-studio-ep${appData.currentEp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast("Unduhan JSON dipicu!");
+      } catch (_) {
+        copyToClipboard(jsonText, "JSON disalin ke clipboard!");
+      }
+    }
 
-    window.removeOk = function(idx) {
-      const ep = state.episodes[Number(epSelect.value)];
-      ep.okShots.splice(idx, 1);
-      saveState();
-      renderOkGallery();
-    };
+    function setupGlobalButtons() {
+      document.getElementById("saveBtn").addEventListener("click", () => persistData(true));
+      document.getElementById("exportBtn").addEventListener("click", openExportModal);
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("jsonModal").classList.add("hidden");
+      });
+      document.getElementById("copyJsonBtn").addEventListener("click", () => {
+        copyToClipboard(document.getElementById("jsonOutput").value, "JSON berhasil disalin!");
+      });
+      document.getElementById("downloadJsonBtn").addEventListener("click", triggerJsonDownload);
+    }
 
-    document.getElementById("addOkBtn").addEventListener("click", () => {
-      const label = document.getElementById("okShotLabel").value.trim();
-      const url = document.getElementById("okMediaUrl").value.trim();
-      if (!label) return;
-      const ep = state.episodes[Number(epSelect.value)];
-      ep.okShots.push({ label, url });
-      document.getElementById("okShotLabel").value = "";
-      document.getElementById("okMediaUrl").value = "";
-      saveState();
-      renderOkGallery();
-    });
+    function renderAll() {
+      renderTabVisibility();
+      renderStats();
+      renderBible();
+      renderShots();
+      renderGallery();
+    }
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "drama-ai-production-backup.json";
-      a.click();
-    });
-
-    epSelect.addEventListener("change", renderEpisode);
-    renderBg();
-    renderEpisode();
+    setupEpisodeSelect();
+    setupTabs();
+    setupGlobalButtons();
+    renderAll();
   </script>
 </body>
 </html>
