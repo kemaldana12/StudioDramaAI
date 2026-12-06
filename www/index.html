@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drama AI Production Studio — 90 Episodes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.2rem; color: var(--accent); }
+    .sub { font-size: 0.86rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button, input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #062033; border: none; }
+    .btn-ok { background: var(--accent-2); color: #052e16; border: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 10px; color: var(--accent); }
+    .shot-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .shot-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge-lip {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warn);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .prompt-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #060a13;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 8px 0;
+      white-space: pre-wrap;
+    }
+    .audio-note { font-size: 0.85rem; color: #cbd5e1; margin-top: 4px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .ok-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.83rem;
+    }
+    .ok-item video, .ok-item img { width: 100%; border-radius: 6px; max-height: 220px; object-fit: cover; margin-bottom: 6px; background: #000; }
+    .bg-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .bg-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Drama AI Production Studio</h1>
+        <p class="sub">90 Episode • 5 Ep/Minggu • Format >60 Detik (10 Shot/Ep) • Galeri Shot OKE</p>
+      </div>
+      <div class="toolbar">
+        <label for="epSelect">Episode:</label>
+        <select id="epSelect"></select>
+        <button class="btn-primary" id="exportJsonBtn">Export JSON</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>Location Bible (BG-01 s/d BG-06 — 5 Episode Pertama)</h2>
+      <div class="bg-list" id="bgList"></div>
+    </div>
+
+    <div class="card" id="episodeCard">
+      <h2 id="epTitle">Episode 1</h2>
+      <p class="sub" id="epMeta" style="margin-bottom:12px;"></p>
+      <div id="shotsContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>Galeri Hasil Shot OKE (Approved Shots per Episode)</h2>
+      <p class="sub" style="margin-bottom:10px;">Simpan tautan/catatan hasil shot yang sudah lolos (OKE) untuk episode yang sedang dipilih.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <input type="text" id="okShotLabel" placeholder="Contoh: Shot 3 - LipSync OK" style="flex:1; min-width:170px;" />
+        <input type="text" id="okMediaUrl" placeholder="URL file / catatan lokasi file (opsional)" style="flex:2; min-width:200px;" />
+        <button class="btn-ok" id="addOkBtn">+ Simpan Shot OKE</button>
+      </div>
+      <div class="gallery-grid" id="okGallery"></div>
+    </div>
+  </div>
+
+  <script>
+    const BG_ASSETS = [
+      { code: "BG-01", name: "Lorong Utama & Papan Ranking", prompt: "Cinematic realistic empty background, Indonesian public high school main corridor, cream and light grey plastered walls, glossy off-white ceramic tiled floor, wooden glass-framed bulletin board mounted on the left wall pinned with printed white ranking papers, row of wooden classroom doors along the hallway, natural warm morning sunlight streaming from side windows casting soft shadows, realistic architectural photography, 35mm lens, high detail, empty scene with no people, no anime, vertical 9:16." },
+      { code: "BG-02", name: "Kantin Sekolah", prompt: "Cinematic realistic empty background, authentic Indonesian high school canteen, long laminate and tiled dining tables with wooden benches, small food stalls and drink counters in the background with metal shutters and menu signs, concrete pillars, tiled floor, bright natural midday daylight filtering through an open courtyard side, realistic film still aesthetic, shallow depth of field, empty scene with no people, no anime, vertical 9:16." },
+      { code: "BG-03", name: "Ruang Kelas Utama", prompt: "Cinematic realistic empty background, authentic Indonesian high school classroom interior, rows of brown wooden student desks and chairs, white dry-erase board at the front wall with framed national emblem above it, cream painted walls, ceiling fans, louvered glass windows on the left letting in natural overcast daylight, tiled floor, gritty realistic drama cinematography, 35mm film grain, empty scene with no people, no anime, vertical 9:16." },
+      { code: "BG-04", name: "Lorong Samping Sepi", prompt: "Gritty realistic empty background, narrow secluded side corridor behind an Indonesian high school building, weathered cream and grey concrete walls with subtle water stains, metal drainage pipe in the corner, dim moody natural shadow lighting with a shaft of harsh daylight at the far end, concrete floor, tense thriller drama atmosphere, realistic cinema camera look, empty scene with no people, no anime, vertical 9:16." },
+      { code: "BG-05", name: "Ruang Gudang / Utilitas", prompt: "Dark moody realistic empty background, cramped Indonesian high school storage utility room, stacked broken wooden school chairs, dusty cardboard archive boxes, traditional brooms leaning against rough concrete walls, single high narrow ventilation window letting in a dramatic beam of dust-filled afternoon light, deep shadows, claustrophobic high-stakes drama cinematography, empty scene with no people, no anime, vertical 9:16." },
+      { code: "BG-06", name: "Gerbang Depan & Parkiran", prompt: "Cinematic realistic empty background, Indonesian public high school main iron gate and student motorcycle parking area, paved asphalt yard, school perimeter wall painted cream and grey, warm late afternoon golden hour sunlight casting long dramatic shadows, realistic film photography, shallow depth of field, empty scene with no people, no anime, vertical 9:16." }
+    ];
+
+    const EP1_SHOTS = [
+      { shot: 1, time: "0:00–0:06", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Cinematic realistic drama tracking shot from slightly behind, Indonesian high school girl (Luna) in neat white shirt and grey Indonesian high school uniform with school tie walking forward down an Indonesian high school main corridor with cream and light grey walls, tiled floor, natural morning sunlight, approaching a wooden school bulletin board on the wall ahead, subtle hopeful posture, steady handheld camera, no anime, vertical 9:16.", audio: "SFX langkah sepatu + VO Batin Luna: 'Cuma nilai ini satu-satunya alasan Mama masih mau bayarin sekolahku...'" },
+      { shot: 2, time: "0:06–0:12", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama over-the-shoulder close-up shot, Indonesian high school girl (Luna) in white and grey uniform facing directly toward a wooden school bulletin board covered with printed ranking sheets in an Indonesian school corridor, her eyes scanning up to the top of the list, fingers lightly touching the edge of the wooden board, morning sunlight from side window, shallow depth of field, no anime, vertical 9:16.", audio: "SFX kertas papan pengumuman berdesir pelan." },
+      { shot: 3, time: "0:12–0:18", tool: "Kling / Sync Labs Lip-Sync (Kunci 1)", lipSync: true, prompt: "Cinematic realistic drama medium close-up, Indonesian high school girl (Luna) in neat white and grey uniform looking at the wooden bulletin board in front of her, emotional teary-eyed relief, subtle trembling smile, speaking softly in Indonesian, natural morning daylight on her face, cream and grey corridor background blurred, no anime, vertical 9:16.", audio: "Dialog Luna (lembut, haru): 'Juara satu lagi...? Aku nggak nyangka...'" },
+      { shot: 4, time: "0:18–0:24", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Gritty realistic drama medium shot in the same Indonesian high school corridor with cream and light grey walls, aggressive Indonesian high school girl (Nadia) in white and grey uniform striding forward angrily with furrowed brows, two female classmates (Tara and Irna) walking behind her with cold smirks, morning daylight, cinematic tension, no anime, vertical 9:16.", audio: "SFX langkah kaki cepat mendekat + nada bass rendah." },
+      { shot: 5, time: "0:24–0:30", tool: "Hailuo 2.3 I2V Pro (Aksi Fisik)", lipSync: false, prompt: "Gritty realistic drama medium shot in Indonesian high school corridor by the wooden bulletin board, aggressive girl (Nadia) forcefully shoving classmate (Luna) on the shoulder from the side; Luna stumbles hard against the wooden board in sudden shock and pain, books slipping in her hands, dynamic camera jolt, natural morning light, no anime, vertical 9:16.", audio: "SFX benturan bahu ke papan kayu + napas kaget Luna: 'Akh!'" },
+      { shot: 6, time: "0:30–0:36", tool: "Kling / Sync Labs Lip-Sync (Kunci 2)", lipSync: true, prompt: "Intense realistic drama close-up, angry Indonesian high school girl (Nadia) in white and grey uniform leaning in with glaring eyes and clenched jaw, speaking harshly and aggressively in Indonesian, cream and grey school corridor background with morning light, raw cinematic realism, no anime, vertical 9:16.", audio: "Dialog Nadia (membentak): 'Minggir! Papan ini bukan buat orang sok polos kayak lu!'" },
+      { shot: 7, time: "0:36–0:42", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama medium close-up, Indonesian high school girl (Luna) in white and grey uniform leaning back against the corridor wall near the wooden bulletin board, clutching her bruised shoulder, eyes downcast holding back tears, trembling breath, morning light casting dramatic shadow, no anime, vertical 9:16.", audio: "Dialog lirih Luna: 'Maaf, Nad... aku cuma mau lihat papan...'" },
+      { shot: 8, time: "0:42–0:49", tool: "Hailuo 2.3 I2V Pro (Aksi Fisik)", lipSync: false, prompt: "Cinematic realistic drama medium shot, cold dominant Indonesian high school girl (Tara) in neat white and grey uniform standing in front of the wooden bulletin board, calmly reaching up and tearing down the top ranking sheet from the board while staring sideways with an icy expression, corridor morning daylight, no anime, vertical 9:16.", audio: "SFX kertas robek 'Kreek!' + VO Tara: 'Di sekolah ini, peringkat satu bukan ditentukan sama nilai ujian.'" },
+      { shot: 9, time: "0:49–0:56", tool: "PixVerse V5.6 I2V (Tanpa Lip-Sync)", lipSync: false, prompt: "Realistic drama medium shot, Indonesian high school girl (Irna) in white and grey uniform holding up a smartphone camera toward her classmate with a mocking smirk, slight lean forward, Indonesian high school corridor background with morning light, shallow depth of field, no anime, vertical 9:16.", audio: "SFX rekam video HP + tawa sinis." },
+      { shot: 10, time: "0:56–1:03", tool: "PixVerse V5.6 I2V (Cliffhanger)", lipSync: false, prompt: "Cinematic realistic drama tight close-up, Indonesian high school girl (Luna) in white and grey uniform looking down at the floor in shock and silent heartbreak, glistening unshed tears in her eyes, chest rising with tense breath, slow subtle camera push-in, cream and grey corridor background blurred, no anime, vertical 9:16.", audio: "SFX detak jantung + VO Luna: 'Dan hari itu aku sadar... neraka di sekolah ini baru aja dimulai.'" }
+    ];
+
+    const STORAGE_KEY = "drama_ai_studio_v1";
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+      const episodes = {};
+      for (let i = 1; i <= 90; i++) {
+        const bgCode = `BG-0${((i - 1) % 6) + 1}`;
+        episodes[i] = {
+          title: i === 1 ? "Episode 1 — Peringkat Satu yang Jadi Target" : `Episode ${i} — Draft Produksi`,
+          bg: bgCode,
+          shots: i === 1 ? EP1_SHOTS : Array.from({ length: 10 }, (_, idx) => ({
+            shot: idx + 1,
+            time: `${idx * 6}s–${(idx + 1) * 6}s`,
+            tool: idx === 2 || idx === 5 ? "Lip-Sync Kunci" : "PixVerse V5.6 I2V",
+            lipSync: idx === 2 || idx === 5,
+            prompt: `Cinematic realistic drama shot ${idx + 1} in ${bgCode}, Indonesian high school drama, vertical 9:16.`,
+            audio: "Siapkan audio dialog / SFX sebelum render."
+          })),
+          okShots: []
+        };
+      }
+      return { currentEp: 1, episodes };
+    }
+
+    let state = loadState();
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    const epSelect = document.getElementById("epSelect");
+    for (let i = 1; i <= 90; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `Episode ${i} (Minggu ${Math.ceil(i / 5)})`;
+      epSelect.appendChild(opt);
+    }
+    epSelect.value = state.currentEp;
+
+    function renderBg() {
+      const el = document.getElementById("bgList");
+      el.innerHTML = BG_ASSETS.map(b => `
+        <div class="bg-card">
+          <strong>${b.code} — ${b.name}</strong>
+          <div class="prompt-box">${b.prompt}</div>
+          <button onclick="copyText(${JSON.stringify(b.prompt)})">Salin Prompt BG</button>
+        </div>
+      `).join("");
+    }
+
+    function renderEpisode() {
+      const epNum = Number(epSelect.value);
+      state.currentEp = epNum;
+      saveState();
+      const ep = state.episodes[epNum];
+      document.getElementById("epTitle").textContent = ep.title;
+      document.getElementById("epMeta").textContent = `Latar Utama: ${ep.bg} • Target Durasi: ±60–65 detik (10 Shot)`;
+
+      const shotsEl = document.getElementById("shotsContainer");
+      shotsEl.innerHTML = ep.shots.map((s) => `
+        <div class="shot-item">
+          <div class="shot-head">
+            <strong>Shot ${s.shot} (${s.time})</strong>
+            <span class="badge ${s.lipSync ? "badge-lip" : ""}">${s.tool}</span>
+          </div>
+          <div class="prompt-box">${s.prompt}</div>
+          <div class="audio-note"><strong>Audio / SFX:</strong> ${s.audio}</div>
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button onclick="copyText(${JSON.stringify(s.prompt)})">Salin Prompt</button>
+            <button class="btn-ok" onclick="quickMarkOk(${epNum}, ${s.shot}, ${JSON.stringify(s.tool)})">Tandai Shot ${s.shot} OKE</button>
+          </div>
+        </div>
+      `).join("");
+
+      renderOkGallery();
+    }
+
+    function renderOkGallery() {
+      const ep = state.episodes[Number(epSelect.value)];
+      const gal = document.getElementById("okGallery");
+      if (!ep.okShots.length) {
+        gal.innerHTML = `<p class="sub">Belum ada hasil shot OKE untuk episode ini.</p>`;
+        return;
+      }
+      gal.innerHTML = ep.okShots.map((item, i) => `
+        <div class="ok-item">
+          ${item.url && /\.(mp4|webm|mov)(\?|$)/i.test(item.url) ? `<video src="${item.url}" controls></video>` : (item.url && /^https?:\/\//i.test(item.url) ? `<img src="${item.url}" alt="${item.label}" />` : "")}
+          <div><strong>${item.label}</strong></div>
+          <div class="sub" style="word-break:break-all;">${item.url || "Ditandai OKE di studio"}</div>
+          <button style="margin-top:6px;" onclick="removeOk(${i})">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    window.copyText = function(txt) {
+      navigator.clipboard?.writeText(txt);
+    };
+
+    window.quickMarkOk = function(epNum, shotNum, tool) {
+      state.episodes[epNum].okShots.push({ label: `Shot ${shotNum} (${tool}) — OKE`, url: "" });
+      saveState();
+      renderOkGallery();
+    };
+
+    window.removeOk = function(idx) {
+      const ep = state.episodes[Number(epSelect.value)];
+      ep.okShots.splice(idx, 1);
+      saveState();
+      renderOkGallery();
+    };
+
+    document.getElementById("addOkBtn").addEventListener("click", () => {
+      const label = document.getElementById("okShotLabel").value.trim();
+      const url = document.getElementById("okMediaUrl").value.trim();
+      if (!label) return;
+      const ep = state.episodes[Number(epSelect.value)];
+      ep.okShots.push({ label, url });
+      document.getElementById("okShotLabel").value = "";
+      document.getElementById("okMediaUrl").value = "";
+      saveState();
+      renderOkGallery();
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "drama-ai-production-backup.json";
+      a.click();
+    });
+
+    epSelect.addEventListener("change", renderEpisode);
+    renderBg();
+    renderEpisode();
+  </script>
+</body>
+</html>
